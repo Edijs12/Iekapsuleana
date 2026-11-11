@@ -44,6 +44,8 @@ public class Augstskola {
 			
 			
 			// Vēlāk izsauksim deserilizāciju
+			int indekss = 0;
+			
 			
 			do {
 				izvelne = (String) JOptionPane.showInputDialog(null,
@@ -68,7 +70,7 @@ public class Augstskola {
 						 break;
 					 persona.IestatitUzvards(uzvards);
 					 
-					 String pk = Metodes.burtCiparuParbaude("Ievadi studenta personas kodu", "xxxxxx-xxxxxx");
+					 String pk = Metodes.burtCiparuParbaude("Ievadi studenta personas kodu", "000000-00000");
 					 
 					 if(pk == null)
 						 break;
@@ -87,8 +89,61 @@ public class Augstskola {
 							 JOptionPane.QUESTION_MESSAGE,
 							 null,
 							 programmas, programmas[0]);
+					 if(studProg == null)
+						 break;
+					 persona.IestatitstudProg(studProg);
+					 
+					 persona.IestaitAplNr(Metodes.generetNr("Ievadi apliecibas numuru", "P0000000"));
+					 Integer cipars = (Integer) JOptionPane.showInputDialog(null,
+							 "Izvēlies kursu",
+							 "Izvēlne",
+							 JOptionPane.QUESTION_MESSAGE,
+							 null, kurss, kurss[0]);
+					 if(cipars == null)
+						 break;
+					 persona.IestatitKurss(cipars);
+					 
+					 if( JOptionPane.showInputDialog(null,
+							 "Vai jāmaksā par studijām?",
+							 "Valsts finansējums",
+							 JOptionPane.QUESTION_MESSAGE, null,
+							 atbilde, atbilde[0]).equals("Jā")){
+					 persona.IestatitValstsFin(false);
+					 
+				}else {
+					persona.IestatitValstsFin(true);
+				}
+					 
+					 if( JOptionPane.showInputDialog(null,
+							 "Vai saņem stipendiju?",
+							 "Stipendija",
+							 JOptionPane.QUESTION_MESSAGE, null,
+							 atbilde, atbilde[0]).equals("Jā")){
+					 persona.IestatitSanemStip(true);
+					 
+					 }else {
+						 persona.IestatitSanemStip(false);
+					 }
+					 
+					 if(indekss > studentaMasivs.length) {
+					 studentaMasivs[indekss] = persona;
+							 indekss++;
+					 } else {
+						 JOptionPane.showMessageDialog(null,
+								 "Masīvā nav brīvu vietu!",
+								 "Brīdinājums",
+								 JOptionPane.WARNING_MESSAGE);
+						 break;
+					 }
+							 
 					 
 					break;
+					
+				case "Noņemt studentu":
+					int kuruDzest = Metodes.meklet(studentaMasivs,
+							JOptionPane.showInputDialog("Ievadi apliecības Nr."));
+					break;
+					
 				}
 				
 			}while(!izvelne.equals(darbibas[darbibas.length-1]));

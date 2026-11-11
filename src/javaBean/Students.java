@@ -66,7 +66,7 @@ public class Students implements Serializable {
 		this.kurss = kurss;
 	}
 	
-	public void IIestatitValstsFin(boolean valstsFin) {
+	public void IestatitValstsFin(boolean valstsFin) {
 		this.valstsFin = valstsFin;
 	}
 	public void IestatitSanemStip(boolean sanemStip) {

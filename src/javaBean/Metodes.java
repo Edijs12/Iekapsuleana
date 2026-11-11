@@ -1,5 +1,6 @@
 package javaBean;
 
+import java.util.Random;
 import java.util.regex.Pattern;
 
 import javax.swing.JOptionPane;
@@ -42,6 +43,36 @@ public class Metodes {
 		
 		return virkne;
 		
+	}
+	static String generetNr(String zinojums, String noklusejums) {
+		Random r = new Random();
+		int min = 65, max = 90, skaits = 5, randSk;
+		StringBuilder sb = new StringBuilder(skaits);
+		for(int i = 0; i<skaits; i++) {
+			randSk = r.nextInt(max-min)+min;
+			sb.append((char) randSk);
+			
+		}
+		String aplNr = sb.toString();
+		JOptionPane.showMessageDialog(null,
+				"Piešķirts apliecības nr: "
+				+aplNr,
+				"Paziņojums",
+				JOptionPane.INFORMATION_MESSAGE);
+		return aplNr;
+	}
+	static int meklet(Students[] studentaMasivs, String aplNr) {
+		for(int i=0; i<studentaMasivs.length; i++) {
+			if(studentaMasivs[i].dabutAplNr().equalsIgnoreCase(aplNr)) {
+				return i;
+			}
+		}
+		
+		JOptionPane.showMessageDialog(null,
+				"Students ar apliecības Nr: "+aplNr+" netika atrasts!",
+				"Brīdinājums",
+				JOptionPane.WARNING_MESSAGE);
+		return -1;
 	}
 }
 		
