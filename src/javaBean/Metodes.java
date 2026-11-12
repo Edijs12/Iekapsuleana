@@ -63,7 +63,7 @@ public class Metodes {
 	}
 	static int meklet(Students[] studentaMasivs, String aplNr) {
 		for(int i=0; i<studentaMasivs.length; i++) {
-			if(studentaMasivs[i].dabutAplNr().equalsIgnoreCase(aplNr)) {
+			if(studentaMasivs[i] != null && studentaMasivs[i].dabutAplNr().equalsIgnoreCase(aplNr)) {
 				return i;
 			}
 		}
@@ -75,6 +75,6 @@ public class Metodes {
 		return -1;
 	}
 }
-		
+	
 
 

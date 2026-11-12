@@ -1,6 +1,8 @@
 package javaBean;
 
 import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 public class Augstskola {
 
@@ -125,7 +127,7 @@ public class Augstskola {
 						 persona.IestatitSanemStip(false);
 					 }
 					 
-					 if(indekss > studentaMasivs.length) {
+					 if(indekss < studentaMasivs.length) {
 					 studentaMasivs[indekss] = persona;
 							 indekss++;
 					 } else {
@@ -142,10 +144,64 @@ public class Augstskola {
 				case "Noņemt studentu":
 					int kuruDzest = Metodes.meklet(studentaMasivs,
 							JOptionPane.showInputDialog("Ievadi apliecības Nr."));
+					
+					if(kuruDzest != -1) {
+						studentaMasivs[kuruDzest] = null;
+						JOptionPane.showMessageDialog(null,
+								"Students dzēsts!",
+								"Informācja",
+								JOptionPane.INFORMATION_MESSAGE);;
+					}
 					break;
 					
-				}
-				
+				case "Meklēt studentu":
+					int kuruAtrast = Metodes.meklet(studentaMasivs,
+							JOptionPane.showInputDialog("Ievadi apliecības Nr."));
+					
+					if(kuruAtrast != -1) {
+						JOptionPane.showMessageDialog(null,
+								"Students: "+studentaMasivs[kuruAtrast].dabutVards()+" "
+								+studentaMasivs[kuruAtrast].dabutUzvards()+" "
+								+"\nStudenta apliecības Nr. "+studentaMasivs[kuruAtrast].dabutAplNr()
+								+"\nTālrunis: "+studentaMasivs[kuruAtrast].dabutTalr()
+								+"\nPersonas k: "+studentaMasivs[kuruAtrast].dabutpersKodu()
+								+"\nStudiju programma "+studentaMasivs[kuruAtrast].dabutstudProg()
+								+"\nKurss: "+studentaMasivs[kuruAtrast].dabutKurss()
+								+"\nValsts finansējums: "+studentaMasivs[kuruAtrast].IrValstsFin()
+								+"\nStipendija: "+studentaMasivs[kuruAtrast].IrSanemStip());
+					
+					}
+					break;
+					
+				case "Studentu saraksts":
+					//Parādīt info ar visiem studentiem, izņemot null
+					String str = "Studentu saraksts:\n"+"_".repeat(20)+"\n";
+					for(int i=0; i<studentaMasivs.length; i++) {
+						if(studentaMasivs[i] != null) {
+						str += "Students: "+studentaMasivs[i].dabutVards()+" "
+								+studentaMasivs[i].dabutUzvards()+" "
+								+"\nStudenta apliecības Nr. "+studentaMasivs[i].dabutAplNr()
+								+"\nTālrunis: "+studentaMasivs[i].dabutTalr()
+								+"\nPersonas k: "+studentaMasivs[i].dabutpersKodu()
+								+"\nStudiju programma "+studentaMasivs[i].dabutstudProg()
+								+"\nKurss: "+studentaMasivs[i].dabutKurss()
+								+"\nValsts finansējums: "+studentaMasivs[i].IrValstsFin()
+								+"\nStipendija: "+studentaMasivs[i].IrSanemStip()
+								+"\n"+"_".repeat(20)+"\n";
+						}
+					}
+					
+					JTextArea ta = new JTextArea(str, 10, 40);
+					ta.setEditable(false);
+					JScrollPane sp = new JScrollPane(ta);
+					JOptionPane.showMessageDialog(null, sp, "Saraksts",
+							JOptionPane.PLAIN_MESSAGE);
+					JOptionPane.showMessageDialog(null, str, "Saraksts",
+							JOptionPane.PLAIN_MESSAGE);
+					break;
+					
+					}
+								
 			}while(!izvelne.equals(darbibas[darbibas.length-1]));
 		}
 		
