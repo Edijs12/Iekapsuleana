@@ -196,8 +196,42 @@ public class Augstskola {
 					JScrollPane sp = new JScrollPane(ta);
 					JOptionPane.showMessageDialog(null, sp, "Saraksts",
 							JOptionPane.PLAIN_MESSAGE);
-					JOptionPane.showMessageDialog(null, str, "Saraksts",
+					
+					break;
+					
+					
+				case "Budžeta vietas":
+					String budz = "Studentu saraksts:\n"+"_".repeat(20)+"\n";
+					for(int i=0; i<studentaMasivs.length; i++) {
+						if(studentaMasivs[i] != null)
+						if(studentaMasivs[i].IrValstsFin() == true) {
+						budz += "Students: "+studentaMasivs[i].dabutVards()+" "
+								+studentaMasivs[i].dabutUzvards()+" "
+								+"\nStudenta apliecības Nr. "+studentaMasivs[i].dabutAplNr()
+								+"\nStudiju programma "+studentaMasivs[i].dabutstudProg()
+								+"\nKurss: "+studentaMasivs[i].dabutKurss()
+								+"\nValsts finansējums: "+studentaMasivs[i].IrValstsFin()
+								+"\n"+"_".repeat(20)+"\n";
+						}
+					}
+					
+					JTextArea viet = new JTextArea(budz, 10, 40);
+					viet.setEditable(false);
+					JScrollPane lp = new JScrollPane(viet);
+					JOptionPane.showMessageDialog(null, lp, "Saraksts",
 							JOptionPane.PLAIN_MESSAGE);
+					
+					break;
+					
+				case "Stipendijas":
+					
+					break;
+					
+				case "Aizvērt programmu":
+					JOptionPane.showMessageDialog(null,
+						"Programma aizvērta!",
+						"Paziņojums",
+						JOptionPane.INFORMATION_MESSAGE);
 					break;
 					
 					}
